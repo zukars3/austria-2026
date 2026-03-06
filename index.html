@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baltic to Alps — Road Trip 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0c0a;
+    --parchment: #f5f0e8;
+    --gold: #c8973a;
+    --gold-light: #e8b96a;
+    --rust: #b54a2a;
+    --forest: #2d4a35;
+    --muted: #8a8278;
+    --line: rgba(200,151,58,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--ink); color: var(--parchment); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; padding: 60px 24px; background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(45,74,53,0.35) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 20% 20%, rgba(200,151,58,0.12) 0%, transparent 60%), var(--ink); }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(200,151,58,0.06) 80px), repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(200,151,58,0.06) 80px); pointer-events: none; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(52px, 9vw, 110px); font-weight: 900; line-height: 0.9; letter-spacing: -0.02em; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle { font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 56px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s; }
+  .hero-meta { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s ease forwards 0.8s; }
+  .meta-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .meta-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .meta-value { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold-light); }
+  .scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 1s ease forwards 1.2s; }
+  .scroll-hint span { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: pulse 2s ease-in-out infinite 1.5s; }
+
+  .route-bar { background: var(--forest); padding: 20px 40px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(200,151,58,0.3); border-bottom: 1px solid rgba(200,151,58,0.3); }
+  .route-stop { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--parchment); padding: 4px 8px; }
+  .route-arrow { color: var(--gold); font-size: 14px; padding: 0 4px; }
+
+  section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 16px; }
+  .section-label::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--gold); opacity: 0.4; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.1; margin-bottom: 48px; }
+  .section-title em { color: var(--gold); font-style: italic; }
+  hr.divider { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  .days-grid { display: flex; flex-direction: column; gap: 2px; }
+  .day-card { display: grid; grid-template-columns: 160px 1fr; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,151,58,0.12); border-radius: 4px; overflow: hidden; transition: background 0.3s ease, border-color 0.3s ease; }
+  .day-card:hover { background: rgba(200,151,58,0.05); border-color: rgba(200,151,58,0.3); }
+  .day-date { background: rgba(200,151,58,0.08); border-right: 1px solid rgba(200,151,58,0.15); padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; }
+  .day-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .day-month { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .day-city { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--parchment); margin-top: 8px; }
+  .day-content { padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .day-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .day-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid; }
+  .tag-drive { color: var(--rust); border-color: var(--rust); background: rgba(181,74,42,0.08); }
+  .tag-explore { color: #6aacb8; border-color: #6aacb8; background: rgba(106,172,184,0.08); }
+  .tag-mountains { color: var(--gold); border-color: var(--gold); background: rgba(200,151,58,0.08); }
+  .tag-city { color: #a09ee0; border-color: #a09ee0; background: rgba(160,158,224,0.08); }
+  .day-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .day-item { font-size: 13px; color: var(--parchment); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 5px 12px; border-radius: 2px; }
+  .day-item.highlight { background: rgba(200,151,58,0.1); border-color: rgba(200,151,58,0.25); color: var(--gold-light); }
+  .day-note { font-size: 12.5px; color: var(--muted); font-style: italic; line-height: 1.6; }
+  .day-note strong { color: var(--parchment); font-style: normal; font-weight: 500; }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px; }
+  .feature-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(200,151,58,0.15); border-radius: 4px; padding: 32px 28px; position: relative; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease; }
+  .feature-card:hover { transform: translateY(-3px); border-color: rgba(200,151,58,0.4); }
+  .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .feature-icon { font-size: 28px; margin-bottom: 16px; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .feature-body { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .feature-body strong { color: var(--parchment); }
+
+  .fuel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .fuel-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(200,151,58,0.12); border-radius: 4px; padding: 20px; }
+  .fuel-leg { font-size: 13px; color: var(--parchment); margin-bottom: 8px; }
+  .fuel-arrow { color: var(--gold); margin: 0 6px; }
+  .fuel-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+  .fuel-stat { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+  .fuel-stat span { color: var(--gold-light); font-weight: 500; }
+
+  .budget-wrap { background: rgba(255,255,255,0.02); border: 1px solid rgba(200,151,58,0.15); border-radius: 4px; overflow: hidden; }
+  .budget-header { background: rgba(200,151,58,0.1); padding: 20px 28px; display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; border-bottom: 1px solid rgba(200,151,58,0.2); }
+  .budget-header-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .budget-row { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; padding: 16px 28px; border-bottom: 1px solid rgba(200,151,58,0.07); transition: background 0.2s; }
+  .budget-row:hover { background: rgba(255,255,255,0.02); }
+  .budget-row:last-child { border-bottom: none; }
+  .budget-row.subtotal { background: rgba(200,151,58,0.05); border-top: 1px solid rgba(200,151,58,0.2); }
+  .budget-row.total { background: rgba(200,151,58,0.12); border-top: 2px solid var(--gold); border-bottom: none; }
+  .budget-row.section-head { background: rgba(255,255,255,0.04); border-top: 1px solid rgba(200,151,58,0.15); }
+  .budget-cat { font-size: 13px; color: var(--parchment); }
+  .budget-note { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .budget-pp { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); text-align: right; }
+  .budget-total-num { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--gold-light); text-align: right; white-space: nowrap; }
+  .budget-row.total .budget-cat { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; }
+
+  .summary-pills { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { background: rgba(200,151,58,0.08); border: 1px solid rgba(200,151,58,0.2); border-radius: 4px; padding: 14px 20px; }
+  .pill-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .pill-value { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold-light); }
+  .pill-pct { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .tip-card { display: flex; gap: 16px; padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,151,58,0.1); border-radius: 4px; }
+  .tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .tip-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--parchment); }
+  .tip-body { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  footer { text-align: center; padding: 48px 24px 80px; border-top: 1px solid var(--line); }
+  footer p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: var(--gold); margin-bottom: 12px; }
+  footer small { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 20px; }
+    .day-card { grid-template-columns: 100px 1fr; }
+    .budget-row, .budget-header { grid-template-columns: 1fr auto; }
+    .budget-pp { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">BMW Z4 E89 &nbsp;·&nbsp; July 20–31, 2025 &nbsp;·&nbsp; ~4,200 km</p>
+  <h1 class="hero-title">Baltic<br>to <em>Alps</em></h1>
+  <p class="hero-subtitle">Riga &nbsp;·&nbsp; Warsaw &nbsp;·&nbsp; Prague &nbsp;·&nbsp; Zell am See &nbsp;·&nbsp; Vienna &nbsp;·&nbsp; Kraków &nbsp;·&nbsp; Home</p>
+  <div class="hero-meta">
+    <div class="meta-item"><span class="meta-label">Duration</span><span class="meta-value">11 days</span></div>
+    <div class="meta-item"><span class="meta-label">Distance</span><span class="meta-value">~4,200 km</span></div>
+    <div class="meta-item"><span class="meta-label">Countries</span><span class="meta-value">7</span></div>
+    <div class="meta-item"><span class="meta-label">Est. Budget</span><span class="meta-value">~€3,920</span></div>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="route-bar">
+  <span class="route-stop">Riga</span><span class="route-arrow">→</span>
+  <span class="route-stop">Warsaw</span><span class="route-arrow">→</span>
+  <span class="route-stop">Prague</span><span class="route-arrow">→</span>
+  <span class="route-stop">Salzburg</span><span class="route-arrow">→</span>
+  <span class="route-stop">Zell am See</span><span class="route-arrow">→</span>
+  <span class="route-stop">Vienna</span><span class="route-arrow">→</span>
+  <span class="route-stop">Kraków</span><span class="route-arrow">→</span>
+  <span class="route-stop">Białystok</span><span class="route-arrow">→</span>
+  <span class="route-stop">Riga</span>
+</div>
+
+<hr class="divider">
+
+<section>
+  <div class="section-label reveal">The Journey</div>
+  <h2 class="section-title reveal">Day by <em>Day</em></h2>
+  <div class="days-grid">
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">20</div><div class="day-month">July</div><div class="day-city">Warsaw</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Arrival — Poland's Capital</div><span class="day-tag tag-drive">~680 km drive</span></div>
+        <div class="day-items"><span class="day-item">Łazienki Park evening stroll</span><span class="day-item highlight">Nowy Świat dinner</span><span class="day-item">Old Town first glimpse</span></div>
+        <p class="day-note">Long drive from Riga via Vilnius and Kaunas on Via Baltica (E67). Arrive early evening. Walk along <strong>Nowy Świat</strong> for dinner — Zagrywki for craft beer and bites, or Stary Dom for proper Polish food.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">21</div><div class="day-month">July</div><div class="day-city">Warsaw→Prague</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">POLIN Museum + Drive to Prague</div><span class="day-tag tag-explore">Explore + Drive</span></div>
+        <div class="day-items"><span class="day-item highlight">POLIN Museum ★</span><span class="day-item">Warsaw Old Town</span><span class="day-item">Drive via Wrocław bypass</span><span class="day-item">Prague evening</span></div>
+        <p class="day-note"><strong>POLIN</strong> — one of Europe's best museums, immersive and deeply moving. Spend 2–3h. Then ~650km to Prague. Arrive for a late dinner in the Vinohrady neighbourhood.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">22</div><div class="day-month">July</div><div class="day-city">Prague</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Prague — Castles, Beers & Žižkov</div><span class="day-tag tag-city">City Day</span></div>
+        <div class="day-items"><span class="day-item highlight">Prague Castle sunrise ★</span><span class="day-item">Charles Bridge walk</span><span class="day-item">Josefov Quarter</span><span class="day-item highlight">U Fleků Brewery ★</span><span class="day-item">Žižkov bar hop</span></div>
+        <p class="day-note">Castle early to beat crowds. <strong>U Fleků</strong> (est. 1499) — dark lager brewed on-site, old hall atmosphere, totally unique. Evening in <strong>Žižkov</strong> — local neighbourhood, zero tourists, great dive bars and cheap drinks.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">23</div><div class="day-month">July</div><div class="day-city">Prague→Zell</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Drive Through the Heart of Europe</div><span class="day-tag tag-drive">~540 km drive</span></div>
+        <div class="day-items"><span class="day-item">Prague Old Town Square morning</span><span class="day-item highlight">Salzburg lunch stop ★</span><span class="day-item">B311 Salzach valley — roof down</span><span class="day-item highlight">Arrive Zell am See ★</span></div>
+        <p class="day-note">Stop in <strong>Salzburg</strong> for lunch — Zum Fidelen Affen for Austrian food in a vaulted cellar. Then the <strong>B311 Salzach valley</strong> drive into the Alps with the roof down. One of the best approaches to the mountains in Europe.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">24</div><div class="day-month">July</div><div class="day-city">Zell am See</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Grossglockner — Austria's Greatest Road</div><span class="day-tag tag-mountains">Mountains ★★★</span></div>
+        <div class="day-items"><span class="day-item highlight">Grossglockner Hochalpenstraße ★★★</span><span class="day-item">3798m viewpoint</span><span class="day-item">Pasterze Glacier lookout</span><span class="day-item">Edelweißhütte lunch on the summit</span></div>
+        <p class="day-note">THE drive of the trip. 48km, 36 hairpin bends, 2504m pass, glacier views. <strong>No hiking needed</strong> — your girlfriend stays in the car and it's still jaw-dropping. €38.50 toll. Go 8–11am for clear skies.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">25</div><div class="day-month">July</div><div class="day-city">Zell am See</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Kitzsteinhorn Glacier + Lake Swim</div><span class="day-tag tag-mountains">Mountains</span></div>
+        <div class="day-items"><span class="day-item highlight">Kitzsteinhorn cable car to 3029m ★</span><span class="day-item">Glacier viewing platforms</span><span class="day-item">Zellersee afternoon swim</span><span class="day-item highlight">Lakeside dinner ★</span></div>
+        <p class="day-note">Gondola from Kaprun to 3029m — no hiking, café on top, walk on the glacier in normal shoes. Afternoon: swim in <strong>Lake Zell</strong> (crystal clear). Dinner lakeside at Steinerwirt 1493 — one of Austria's oldest inns.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">26</div><div class="day-month">July</div><div class="day-city">Zell am See</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Eagle's Nest + Königssee</div><span class="day-tag tag-drive">Day Trip Germany</span></div>
+        <div class="day-items"><span class="day-item highlight">Eagle's Nest (Kehlsteinhaus) ★</span><span class="day-item">WWII history + rock-blasted lift</span><span class="day-item highlight">Königssee glacier lake ★</span><span class="day-item">Electric boat ride</span></div>
+        <p class="day-note">45 min drive to Bavaria. <strong>Eagle's Nest</strong> — Hitler's mountain retreat at 1834m, reached by a lift blasted through solid rock. <strong>Königssee</strong> — emerald glacier lake, electric boats, surreal beauty. Back for evening in Zell.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">27</div><div class="day-month">July</div><div class="day-city">Zell→Vienna</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Schmittenhöhe + Drive to Vienna</div><span class="day-tag tag-drive">~350 km drive</span></div>
+        <div class="day-items"><span class="day-item highlight">Schmittenhöhe cable car ★</span><span class="day-item">360° panorama over lake & Alps</span><span class="day-item">Scenic Enns valley route</span><span class="day-item highlight">Naschmarkt Vienna evening ★</span></div>
+        <p class="day-note">Morning cable car up <strong>Schmittenhöhe</strong> — the classic Zell am See postcard view. Leisure drive to Vienna via the Enns valley (skip the motorway, far more beautiful). Hit <strong>Naschmarkt</strong> for dinner and atmosphere on arrival.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">28</div><div class="day-month">July</div><div class="day-city">Vienna</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Vienna — Crime, Ferris Wheels & Gürtel</div><span class="day-tag tag-city">City Day</span></div>
+        <div class="day-items"><span class="day-item highlight">Vienna Crime Museum ★</span><span class="day-item highlight">Riesenrad giant ferris wheel ★</span><span class="day-item">Café Central — legendary coffee</span><span class="day-item">Schönbrunn gardens</span><span class="day-item highlight">Gürtel bar district ★</span></div>
+        <p class="day-note"><strong>Kriminalmuseum</strong> — 400 years of Austrian crime history, genuinely unique. <strong>Riesenrad</strong> — history museum in rotating gondolas, dinner option inside. Evening: <strong>Gürtel</strong> is where Viennese actually go out — bars under old railway arches.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">29</div><div class="day-month">July</div><div class="day-city">Vienna→Kraków</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Bratislava Detour + Kraków</div><span class="day-tag tag-drive">~430 km drive</span></div>
+        <div class="day-items"><span class="day-item highlight">Bratislava Old Town (1h stop) ★</span><span class="day-item">Tatra foothills drive</span><span class="day-item highlight">Kazimierz dinner & bars ★</span></div>
+        <p class="day-note"><strong>Bratislava</strong> — 1h from Vienna, quirky compact Old Town. Then through the Tatra foothills to Kraków. Settle in <strong>Kazimierz</strong> — Jewish Quarter turned best neighbourhood in Poland, cellar bars, jazz, excellent food.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">30</div><div class="day-month">July</div><div class="day-city">Kraków→Białystok</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Schindler's Factory + Drive North</div><span class="day-tag tag-explore">History + Drive</span></div>
+        <div class="day-items"><span class="day-item highlight">Schindler's Factory Museum ★★</span><span class="day-item">Wawel Castle exterior</span><span class="day-item">Drive north ~290km</span><span class="day-item">Białystok regional dinner</span></div>
+        <p class="day-note"><strong>Schindler's Factory</strong> — one of Europe's best WWII museums, genuinely immersive. Allow 2h, pre-book online. Then north to Białystok. Dinner at Restauracja Różana for Podlaskie regional cuisine.</p>
+      </div>
+    </div>
+
+    <div class="day-card reveal">
+      <div class="day-date"><div class="day-num">31</div><div class="day-month">July</div><div class="day-city">Białystok→Riga</div></div>
+      <div class="day-content">
+        <div class="day-header"><div class="day-title">Final Stretch Home</div><span class="day-tag tag-drive">~450 km drive</span></div>
+        <div class="day-items"><span class="day-item">Branicki Palace stop</span><span class="day-item">Augustów Forest & lakes</span><span class="day-item">Via Baltica Lithuania</span><span class="day-item">Riga home ♡</span></div>
+        <p class="day-note">Quick stop at <strong>Branicki Palace</strong> (the "Polish Versailles"). The drive through the Augustów Forest and Suwałki Gap is genuinely beautiful — pine forests and glacial lakes. Home by late afternoon.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="section-label reveal">Don't Miss</div>
+  <h2 class="section-title reveal">Trip <em>Highlights</em></h2>
+  <div class="feature-grid">
+    <div class="feature-card reveal"><div class="feature-icon">🏔️</div><div class="feature-title">Grossglockner High Alpine Road</div><div class="feature-body">Austria's greatest mountain road. 48km, 36 hairpin bends, glacier views. Z4 roof down the entire way. <strong>€38.50 toll</strong> — worth every cent. Go early morning before clouds build.</div></div>
+    <div class="feature-card reveal"><div class="feature-icon">🚠</div><div class="feature-title">Kitzsteinhorn Cable Car</div><div class="feature-body">Zero hiking required. Gondola from Kaprun to <strong>3029m</strong>. Café up top, glacier viewpoints, walk on summer ice. Perfect balance for the couple.</div></div>
+    <div class="feature-card reveal"><div class="feature-icon">🏛️</div><div class="feature-title">POLIN Museum, Warsaw</div><div class="feature-body">Not art on walls — an immersive 1000-year journey through Jewish Polish history. <strong>One of Europe's finest museums.</strong> Interactive, architectural, genuinely moving.</div></div>
+    <div class="feature-card reveal"><div class="feature-icon">🦅</div><div class="feature-title">Eagle's Nest, Berchtesgaden</div><div class="feature-body">Hitler's mountain retreat at 1834m. Reached via a <strong>lift blasted through solid rock.</strong> Unique WWII history + staggering Alpine views. Pre-book bus tickets now.</div></div>
+    <div class="feature-card reveal"><div class="feature-icon">🔪</div><div class="feature-title">Vienna Crime Museum</div><div class="feature-body">Exactly the "unique, not just art" museum requested. 400 years of Austrian crime — real weapons, evidence, dark stories. <strong>Hidden gem</strong> the tourist trail misses.</div></div>
+    <div class="feature-card reveal"><div class="feature-icon">🍺</div><div class="feature-title">Kazimierz, Kraków</div><div class="feature-body">Best nightlife in Poland. Jewish Quarter turned <strong>cellar bars, jazz clubs, street food</strong> neighbourhood. Half the price of Western Europe. Combine with Schindler's Factory next morning.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="section-label reveal">Fuel Breakdown</div>
+  <h2 class="section-title reveal">E98 <em>Fuel Costs</em></h2>
+  <p class="reveal" style="color:var(--muted); margin-bottom:32px; font-size:14px; line-height:1.7;">Z4 E89 at <strong style="color:var(--parchment)">10L/100km</strong> average (conservative — alpine roads and roof down increase consumption). 4,200km = 420 litres total.</p>
+  <div class="fuel-grid reveal">
+    <div class="fuel-card"><div class="fuel-leg">Riga <span class="fuel-arrow">→</span> Warsaw</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>680km</span></div><div class="fuel-stat">68L × €1.65</div><div class="fuel-stat">cost: <span>€112</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Warsaw <span class="fuel-arrow">→</span> Prague</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>650km</span></div><div class="fuel-stat">65L × €1.62</div><div class="fuel-stat">cost: <span>€105</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Prague <span class="fuel-arrow">→</span> Zell am See</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>540km</span></div><div class="fuel-stat">54L × €1.70</div><div class="fuel-stat">cost: <span>€92</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Zell area + day trips</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>~280km</span></div><div class="fuel-stat">28L × €1.80</div><div class="fuel-stat">cost: <span>€50</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Zell <span class="fuel-arrow">→</span> Vienna</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>350km</span></div><div class="fuel-stat">35L × €1.80</div><div class="fuel-stat">cost: <span>€63</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Vienna <span class="fuel-arrow">→</span> Kraków</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>430km</span></div><div class="fuel-stat">43L × €1.65</div><div class="fuel-stat">cost: <span>€71</span></div></div></div>
+    <div class="fuel-card"><div class="fuel-leg">Kraków <span class="fuel-arrow">→</span> Białystok <span class="fuel-arrow">→</span> Riga</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>740km</span></div><div class="fuel-stat">74L × €1.60</div><div class="fuel-stat">cost: <span>€118</span></div></div></div>
+    <div class="fuel-card" style="border-color:rgba(200,151,58,0.3)"><div class="fuel-leg" style="color:var(--gold-light)">City driving + margin</div><div class="fuel-stats"><div class="fuel-stat">dist: <span>~530km</span></div><div class="fuel-stat">53L × €1.65</div><div class="fuel-stat">cost: <span>€87</span></div></div></div>
+  </div>
+  <p style="margin-top:16px; font-family:'DM Mono',monospace; font-size:12px; color:var(--gold-light);">Total: 420L × avg €1.67/L = <strong>~€700</strong></p>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="section-label reveal">Financial Plan</div>
+  <h2 class="section-title reveal">Full <em>Budget</em></h2>
+  <p class="reveal" style="color:var(--muted); margin-bottom:36px; font-size:14px; line-height:1.7;">All costs for <strong style="color:var(--parchment)">2 people total</strong>. Food assumes exclusively eating out — breakfast, lunch and dinner every day. Austria is roughly 2× the price of Poland per meal.</p>
+
+  <div class="budget-wrap reveal">
+    <div class="budget-header">
+      <div class="budget-header-label">Category</div>
+      <div class="budget-header-label" style="text-align:right">Per person</div>
+      <div class="budget-header-label" style="text-align:right">Total (2 pax)</div>
+    </div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🛏 Accommodation</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Warsaw — 1 night</div><div class="budget-note">Pre-booked</div></div><div class="budget-pp">€26</div><div class="budget-total-num">€52</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Prague — 2 nights</div><div class="budget-note">Pre-booked</div></div><div class="budget-pp">€48</div><div class="budget-total-num">€96</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Zell am See — 4 nights</div><div class="budget-note">Pre-booked — great value for Alps location</div></div><div class="budget-pp">€263</div><div class="budget-total-num">€525</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Vienna — 2 nights</div><div class="budget-note">Pre-booked</div></div><div class="budget-pp">€59</div><div class="budget-total-num">€118</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Kraków — 1 night</div><div class="budget-note">Pre-booked</div></div><div class="budget-pp">€19</div><div class="budget-total-num">€37</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Białystok — 1 night</div><div class="budget-note">Pre-booked</div></div><div class="budget-pp">€17</div><div class="budget-total-num">€33</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Accommodation subtotal</div></div><div class="budget-pp">€432</div><div class="budget-total-num">€861</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">⛽ Fuel — 4,200km total</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Riga → Warsaw (680km)</div><div class="budget-note">Latvia + Lithuania + Poland, avg €1.65/L</div></div><div class="budget-pp">€56</div><div class="budget-total-num">€112</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Warsaw → Prague (650km)</div><div class="budget-note">Poland + Czech Republic, avg €1.62/L</div></div><div class="budget-pp">€53</div><div class="budget-total-num">€105</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Prague → Zell am See (540km)</div><div class="budget-note">Czech + Austria, avg €1.70/L</div></div><div class="budget-pp">€46</div><div class="budget-total-num">€92</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Zell am See area + day trips (~280km)</div><div class="budget-note">Grossglockner, Eagle's Nest, Kaprun — Austria €1.80/L</div></div><div class="budget-pp">€25</div><div class="budget-total-num">€50</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Zell am See → Vienna (350km)</div><div class="budget-note">Scenic Enns valley, Austria €1.80/L</div></div><div class="budget-pp">€32</div><div class="budget-total-num">€63</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Vienna → Bratislava → Kraków (430km)</div><div class="budget-note">Austria + Slovakia + Poland, avg €1.65/L</div></div><div class="budget-pp">€36</div><div class="budget-total-num">€71</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Kraków → Białystok → Riga (740km)</div><div class="budget-note">Poland + Lithuania + Latvia, avg €1.60/L</div></div><div class="budget-pp">€59</div><div class="budget-total-num">€118</div></div>
+    <div class="budget-row"><div><div class="budget-cat">City driving + extra margin (~530km)</div><div class="budget-note">Getting around cities, detours, rounding up</div></div><div class="budget-pp">€44</div><div class="budget-total-num">€87</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Fuel subtotal (420L × avg €1.67)</div></div><div class="budget-pp">€350</div><div class="budget-total-num">€700</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🛣 Tolls, Vignettes & Parking</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Czech Republic e-vignette (10-day)</div><div class="budget-note">Buy online at edalnice.cz before departure</div></div><div class="budget-pp">—</div><div class="budget-total-num">€15</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Austria highway vignette (10-day)</div><div class="budget-note">Buy at first petrol station after crossing the border</div></div><div class="budget-pp">—</div><div class="budget-total-num">€16</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Slovakia e-vignette (1-day)</div><div class="budget-note">For Bratislava stop — buy at eznamka.sk</div></div><div class="budget-pp">—</div><div class="budget-total-num">€7</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Grossglockner Hochalpenstraße toll</div><div class="budget-note">Per car — the best €39 you'll spend all trip</div></div><div class="budget-pp">—</div><div class="budget-total-num">€39</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Poland A1/A2 highway tolls</div><div class="budget-note">Warsaw bypass + Łódź stretch</div></div><div class="budget-pp">—</div><div class="budget-total-num">€20</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Parking — all cities combined</div><div class="budget-note">Free around Zell am See; paid in Warsaw, Prague, Vienna, Kraków</div></div><div class="budget-pp">—</div><div class="budget-total-num">€65</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Tolls & Parking subtotal</div></div><div class="budget-pp">€81</div><div class="budget-total-num">€162</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🎟 Activities & Attractions</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Kitzsteinhorn cable car × 2</div><div class="budget-note">Return gondola to 3029m from Kaprun</div></div><div class="budget-pp">€55</div><div class="budget-total-num">€110</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Schmittenhöhe cable car × 2</div><div class="budget-note">360° panorama over Zell am See and Alps</div></div><div class="budget-pp">€28</div><div class="budget-total-num">€56</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Eagle's Nest bus + entry × 2</div><div class="budget-note">⚠️ Pre-book online now — sells out weeks ahead in July</div></div><div class="budget-pp">€20</div><div class="budget-total-num">€40</div></div>
+    <div class="budget-row"><div><div class="budget-cat">POLIN Museum Warsaw × 2</div></div><div class="budget-pp">€10</div><div class="budget-total-num">€20</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Vienna Crime Museum × 2</div></div><div class="budget-pp">€9</div><div class="budget-total-num">€18</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Schindler's Factory Museum × 2</div><div class="budget-note">Pre-book online to skip queue</div></div><div class="budget-pp">€14</div><div class="budget-total-num">€28</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Königssee electric boat ride × 2</div></div><div class="budget-pp">€20</div><div class="budget-total-num">€40</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Riesenrad Vienna × 2</div><div class="budget-note">Historic giant ferris wheel, Prater park</div></div><div class="budget-pp">€15</div><div class="budget-total-num">€30</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Activities subtotal</div></div><div class="budget-pp">€171</div><div class="budget-total-num">€342</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🍽 Food — eating out every meal, every day</div></div><div></div><div></div></div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Poland — Warsaw + Kraków + Białystok (~3.5 days)</div>
+        <div class="budget-note">Breakfast ~€12 · Lunch ~€20 · Dinner ~€38 for 2 — Poland is very affordable</div>
+      </div>
+      <div class="budget-pp">€105/pp</div>
+      <div class="budget-total-num">€245</div>
+    </div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Czech Republic — Prague (2 days)</div>
+        <div class="budget-note">Breakfast ~€15 · Lunch ~€25 · Dinner ~€50 for 2 — great value, especially beer</div>
+      </div>
+      <div class="budget-pp">€90/pp</div>
+      <div class="budget-total-num">€180</div>
+    </div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Austria — Zell am See (4 days)</div>
+        <div class="budget-note">Breakfast ~€20 · Lunch ~€35 · Dinner ~€65 for 2 — Alpine prices, worth it</div>
+      </div>
+      <div class="budget-pp">€240/pp</div>
+      <div class="budget-total-num">€480</div>
+    </div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Austria — Vienna (2 days)</div>
+        <div class="budget-note">Breakfast ~€20 · Lunch ~€35 · Dinner ~€70 for 2 — city café culture adds up</div>
+      </div>
+      <div class="budget-pp">€125/pp</div>
+      <div class="budget-total-num">€250</div>
+    </div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Germany — Berchtesgaden day (1 lunch)</div>
+        <div class="budget-note">Mountain hut lunch for 2 on the Grossglockner / Eagle's Nest day</div>
+      </div>
+      <div class="budget-pp">€25/pp</div>
+      <div class="budget-total-num">€50</div>
+    </div>
+    <div class="budget-row">
+      <div>
+        <div class="budget-cat">Slovakia — Bratislava (1 lunch)</div>
+        <div class="budget-note">Affordable stop city</div>
+      </div>
+      <div class="budget-pp">€15/pp</div>
+      <div class="budget-total-num">€30</div>
+    </div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Food subtotal (3 meals/day, 11 days, eating out)</div></div><div class="budget-pp">€600/pp</div><div class="budget-total-num">€1,235</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🍻 Nightlife & Drinks</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Prague — Žižkov + U Fleků (2 nights)</div><div class="budget-note">Beer ~€1.50/pint in Žižkov — extremely cheap</div></div><div class="budget-pp">€25/pp</div><div class="budget-total-num">€50</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Zell am See — evening bars (4 nights)</div><div class="budget-note">Mix of local alpine bars and tourist spots</div></div><div class="budget-pp">€50/pp</div><div class="budget-total-num">€100</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Vienna — Gürtel district (2 nights)</div><div class="budget-note">Cocktail bars under the old railway arches</div></div><div class="budget-pp">€50/pp</div><div class="budget-total-num">€100</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Kraków — Kazimierz (1 night)</div><div class="budget-note">Best nightlife in Poland — very cheap</div></div><div class="budget-pp">€25/pp</div><div class="budget-total-num">€50</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Nightlife subtotal</div></div><div class="budget-pp">€150/pp</div><div class="budget-total-num">€300</div></div>
+
+    <div class="budget-row section-head"><div><div class="budget-cat" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">🧾 Miscellaneous & Buffer</div></div><div></div><div></div></div>
+    <div class="budget-row"><div><div class="budget-cat">Snacks & coffee on driving days</div><div class="budget-note">Petrol stations, motorway services, driving day coffees</div></div><div class="budget-pp">€30/pp</div><div class="budget-total-num">€60</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Souvenirs & misc shopping</div></div><div class="budget-pp">€30/pp</div><div class="budget-total-num">€60</div></div>
+    <div class="budget-row"><div><div class="budget-cat">Emergency contingency buffer</div><div class="budget-note">Unexpected costs, price changes, spontaneous decisions</div></div><div class="budget-pp">€100/pp</div><div class="budget-total-num">€200</div></div>
+    <div class="budget-row subtotal"><div><div class="budget-cat" style="font-weight:500">Misc subtotal</div></div><div class="budget-pp">€160/pp</div><div class="budget-total-num">€320</div></div>
+
+    <div class="budget-row total">
+      <div><div class="budget-cat">GRAND TOTAL</div></div>
+      <div class="budget-pp" style="color:var(--gold-light);font-size:13px">~€1,960 pp</div>
+      <div class="budget-total-num" style="font-size:26px">~€3,920</div>
+    </div>
+  </div>
+
+  <div class="summary-pills">
+    <div class="pill"><div class="pill-label">Accommodation</div><div class="pill-value">€861</div><div class="pill-pct">22% of budget</div></div>
+    <div class="pill"><div class="pill-label">Fuel (4200km)</div><div class="pill-value">€700</div><div class="pill-pct">18% of budget</div></div>
+    <div class="pill"><div class="pill-label">Food (eating out)</div><div class="pill-value">€1,235</div><div class="pill-pct">32% of budget</div></div>
+    <div class="pill"><div class="pill-label">Nightlife & Drinks</div><div class="pill-value">€300</div><div class="pill-pct">8% of budget</div></div>
+    <div class="pill"><div class="pill-label">Activities + Tolls</div><div class="pill-value">€504</div><div class="pill-pct">13% of budget</div></div>
+    <div class="pill"><div class="pill-label">Misc + Buffer</div><div class="pill-value">€320</div><div class="pill-pct">8% of budget</div></div>
+  </div>
+
+  <p style="margin-top:20px; font-size:12.5px; color:var(--muted); font-style:italic; line-height:1.7;">* Austria accounts for ~60% of your food spend despite being only 6 of 11 days — it's roughly twice the price of Poland per meal. If budget is tight, Zell am See has supermarkets for breakfasts. The €200 contingency buffer is separate from food — treat it as untouchable unless needed.</p>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="section-label reveal">Before You Go</div>
+  <h2 class="section-title reveal">Practical <em>Tips</em></h2>
+  <div class="tips-grid">
+    <div class="tip-card reveal"><div class="tip-icon">⛽</div><div><div class="tip-title">98 RON Availability</div><div class="tip-body">Widely available across all 7 countries. In Poland: "Super Plus 98". Fill up before entering mountain areas — some alpine stations only stock 95 or diesel.</div></div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🪟</div><div><div class="tip-title">Vignettes — Buy Before You Go</div><div class="tip-body">Czech: edalnice.cz online before departure. Austria: first petrol station after the border. Slovakia: eznamka.sk for a 1-day. Grossglockner is a separate cash/card toll at the entrance gate.</div></div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🌤</div><div><div class="tip-title">Alpine Weather in July</div><div class="tip-body">Mostly sunny but afternoon thunderstorms above 2000m are very common. Do Grossglockner 8–11am. Cable cars run in rain but clouds ruin the views — check weather the night before each alpine day.</div></div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🎫</div><div><div class="tip-title">Book These Now</div><div class="tip-body">Eagle's Nest bus tickets sell out weeks ahead in July — book immediately at eagles-nest-tours.com. Schindler's Factory: book online to skip queues. Everything else is walk-up fine.</div></div></div>
+    <div class="tip-card reveal"><div class="tip-icon">🚗</div><div><div class="tip-title">Z4 E89 on Alpine Roads</div><div class="tip-body">Perfect car for this trip — low clearance is no issue, all roads are paved. Savour the Grossglockner on the way up. The B311 Salzach approach with roof down is something you'll talk about for years.</div></div></div>
+    <div class="tip-card reveal"><div class="tip-icon">💶</div><div><div class="tip-title">Money Notes</div><div class="tip-body">Poland (PLN) and Czech (CZK) are ~half the price of Austria per meal. Have €50 equivalent cash in local currency for markets and small bars. Austria is card-everywhere. Avoid airport ATMs.</div></div></div>
+  </div>
+</section>
+
+<footer>
+  <p>"Not all those who wander are lost — some of them drive a Z4."</p>
+  <small>Baltic to Alps &nbsp;·&nbsp; July 2025 &nbsp;·&nbsp; 4,200 km &nbsp;·&nbsp; 7 countries &nbsp;·&nbsp; ~€3,920 total</small>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
